@@ -1,0 +1,262 @@
+/* ---------- 1. Design tokens: change a colour or font here and the whole site follows ---------- */
+:root {
+  --black: #000000;
+  --panel: #111111;
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --burgundy: #6d0f1f;
+  --burgundy-bright: #9b1b30;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--black); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--burgundy-bright); outline-offset: 3px; }
+
+/* ---------- 3. Navigation (same on every page) ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(6px);
+  border-bottom: 1px solid #1c1c1c;
+}
+.brand { font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0.04em; }
+.nav-links { display: flex; gap: 1.4rem; list-style: none; font-size: 0.85rem; }
+.nav-links a { padding: 0.3rem 0; border-bottom: 2px solid transparent; color: var(--muted); transition: color .2s, border-color .2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); border-bottom-color: var(--burgundy-bright); }
+.menu-toggle { display: none; background: none; border: 1px solid #333; color: var(--text); padding: 0.4rem 0.8rem; font: inherit; cursor: pointer; }
+
+/* ---------- 4. Hero (Home page) ---------- */
+.hero {
+  min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
+  padding: 6rem 2rem 3rem 5vw; gap: 2rem;
+  background: radial-gradient(ellipse at 75% 40%, rgba(109, 15, 31, 0.55), transparent 60%);
+}
+.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3.2rem, 8vw, 7rem); line-height: 0.95; }
+.hero .roles { margin-top: 1.5rem; color: var(--muted); max-width: 30rem; }
+.hero .tagline { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: 1.6rem; max-width: 28rem; }
+.hero-photo { position: relative; }
+.hero-photo img { width: 100%; max-height: 80vh; object-fit: cover; object-position: top; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--black) 0%, transparent 35%); }
+
+/* ---------- 5. Buttons ---------- */
+.actions { margin-top: 2.2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { padding: 0.8rem 1.6rem; border: 1px solid var(--burgundy-bright); transition: background .2s; }
+.btn:hover { background: var(--burgundy); }
+.btn.primary { background: var(--burgundy); }
+.btn.primary:hover { background: var(--burgundy-bright); }
+
+/* ---------- 6. Content sections ---------- */
+.section { max-width: 52rem; margin: 0 auto; padding: 5rem 1.5rem; }
+.section h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.2rem; }
+.vision p { font-family: var(--serif); font-size: 1.5rem; line-height: 1.55; color: #dcdcdc; }
+.vision p + p { margin-top: 1.2rem; }
+.banner { position: relative; }
+.banner img { width: 100%; max-height: 70vh; object-fit: cover; }
+.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--black) 0%, transparent 40%, rgba(109, 15, 31, 0.25) 100%); }
+
+/* ---------- 7. Footer ---------- */
+.site-footer { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid #1c1c1c; }
+
+/* ---------- 8. Tablet and phone ---------- */
+@media (max-width: 1100px) {
+  .menu-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #000; padding: 0.5rem 2rem 1rem; border-bottom: 1px solid #1c1c1c; }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 0.7rem 0; }
+}
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 2rem; }
+  .hero-photo { order: -1; }
+  .hero-photo img { max-height: 55vh; }
+  .hero-photo::after { background: linear-gradient(0deg, var(--black) 0%, transparent 40%); }
+}
+/* ---------- 9. Content pages (About, Training, etc.) ---------- */
+.page-header { max-width: 60rem; margin: 0 auto; padding: 8rem 1.5rem 1rem; }
+.page-header h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; }
+.page-header .lede { margin-top: 1rem; color: var(--muted); }
+
+.about-grid {
+  max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 5rem;
+  display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3rem; align-items: start;
+}
+.about-grid img { width: 100%; }
+
+.prose p { max-width: 38rem; }
+.prose p + p { margin-top: 1.2rem; }
+
+@media (max-width: 800px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* ---------- 10. Timeline and lists ---------- */
+.page-glow {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(109, 15, 31, 0.65), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(109, 15, 31, 0.4), transparent 50%);
+}
+
+.edu-layout {
+  max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: start;
+}
+.edu-photo { position: relative; }
+.edu-photo img { width: 100%; max-height: 70vh; object-fit: cover; }
+.edu-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(109, 15, 31, 0.55) 0%, transparent 50%);
+}
+
+.timeline-item {
+  position: relative; margin-bottom: 1.5rem; padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+  border-left: 3px solid var(--burgundy-bright);
+  background: linear-gradient(135deg, rgba(109, 15, 31, 0.6), rgba(0, 0, 0, 0.25));
+}
+.timeline-item h2 { font-family: var(--serif); font-weight: 500; font-size: 1.8rem; line-height: 1.2; }
+.timeline-item .meta { color: #d4c4c7; font-size: 0.9rem; margin-top: 0.3rem; }
+.timeline-item .note { margin-top: 0.8rem; max-width: 38rem; }
+
+.list-block { max-width: 60rem; margin: 0 auto; padding: 1rem 1.5rem 5rem; }
+.list-block h2 { font-family: var(--serif); font-weight: 500; font-size: 2rem; margin-bottom: 1rem; }
+.list-block ul { list-style: none; max-width: 38rem; }
+.list-block li { padding: 0.7rem 0; border-bottom: 1px solid var(--burgundy); }
+
+@media (max-width: 800px) {
+  .edu-layout { grid-template-columns: 1fr; gap: 2rem; }
+}
+/* ---------- 11. Acting page: credits and video ---------- */
+.credits { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem; }
+.credits h2, .media-block h2 { font-family: var(--serif); font-weight: 500; font-size: 2rem; margin-bottom: 1rem; }
+.credits table { width: 100%; max-width: 38rem; border-collapse: collapse; }
+.credits th { text-align: left; color: #d4c4c7; font-weight: 500; font-size: 0.9rem; padding: 0.6rem 0; border-bottom: 2px solid var(--burgundy-bright); }
+.credits td { padding: 0.8rem 0; border-bottom: 1px solid var(--burgundy); }
+.credits td:last-child { color: var(--muted); }
+
+.media-block { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+.video-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin-top: 0.6rem; }
+.video-card p { color: var(--muted); font-size: 0.9rem; }
+.video-frame { aspect-ratio: 16 / 9; background: linear-gradient(135deg, rgba(109, 15, 31, 0.6), rgba(0, 0, 0, 0.4)); border: 1px solid var(--burgundy); }
+.video-frame iframe { width: 100%; height: 100%; border: 0; }
+.video-frame.empty { display: flex; align-items: center; justify-content: center; color: #d4c4c7; font-size: 0.9rem; }
+/* ---------- 12. Writing page: project cards ---------- */
+.projects { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem; }
+.projects h2 { font-family: var(--serif); font-weight: 500; font-size: 2rem; margin-bottom: 1.2rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; }
+.project-card {
+  padding: 1.5rem; border-left: 3px solid var(--burgundy-bright);
+  background: linear-gradient(135deg, rgba(109, 15, 31, 0.6), rgba(0, 0, 0, 0.25));
+}
+.project-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; }
+.project-card .meta { color: #d4c4c7; font-size: 0.85rem; margin: 0.3rem 0 0.8rem; }
+.project-card p { font-size: 0.95rem; }
+.projects.last { padding-bottom: 5rem; }
+
+
+.video-grid > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ---------- 13. Founding page: company hierarchy ---------- */
+.org { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.org-parent, .org-child {
+  padding: 1.6rem; border-left: 3px solid var(--burgundy-bright);
+  background: linear-gradient(135deg, rgba(109, 15, 31, 0.6), rgba(0, 0, 0, 0.25));
+}
+.org-parent h2 { font-family: var(--serif); font-weight: 500; font-size: 2.2rem; line-height: 1.1; }
+.org-child h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; }
+.org .role { color: #d4c4c7; font-size: 0.9rem; margin: 0.3rem 0 0.9rem; }
+.org p { max-width: 38rem; }
+.org p + p { margin-top: 0.8rem; }
+.org-children {
+  margin: 0 0 0 1.5rem; padding: 1.5rem 0 0 2rem;
+  border-left: 2px solid var(--burgundy);
+  display: grid; gap: 1.5rem;
+}
+.org-child { position: relative; }
+.org-child::before {
+  content: ""; position: absolute; left: -2rem; top: 2.2rem;
+  width: 2rem; height: 2px; background: var(--burgundy);
+}
+.org-note { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+/* ---------- 14. Skills page: side-by-side lists ---------- */
+.skills-grid {
+  max-width: 60rem; margin: 0 auto; padding: 1rem 1.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+}
+.skills-grid .list-block { padding: 0; max-width: none; margin: 0; }
+.skills-grid .list-block ul { max-width: none; }
+
+.leadership { padding-top: 2rem; }
+
+@media (max-width: 800px) {
+  .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+/* ---------- 15. Casting profile: details table ---------- */
+.profile-table { width: 100%; max-width: 30rem; border-collapse: collapse; }
+.profile-table th { text-align: left; font-weight: 500; color: #d4c4c7; padding: 0.9rem 1.5rem 0.9rem 0; border-bottom: 1px solid var(--burgundy); width: 40%; }
+.profile-table td { padding: 0.9rem 0; border-bottom: 1px solid var(--burgundy); }
+.profile-name { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin-bottom: 1.2rem; }
+/* ---------- 16. CV and certificates ---------- */
+.cv-summary { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 1rem; }
+.cv-summary .actions { margin-top: 0; }
+
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.cert-card a { display: block; border: 1px solid var(--burgundy); }
+.cert-card a:hover { border-color: var(--burgundy-bright); }
+.cert-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.cert-card p { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+.cert-frame {
+  aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(109, 15, 31, 0.6), rgba(0, 0, 0, 0.4));
+  border: 1px solid var(--burgundy); color: #d4c4c7; font-size: 0.9rem;
+}
+/* ---------- 17. Contact page ---------- */
+.contact { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.contact .intro { max-width: 38rem; margin-bottom: 2rem; }
+.email-row { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.email-text { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.6rem); word-break: break-all; user-select: all; }
+.copy-btn { background: var(--burgundy); color: var(--text); border: 1px solid var(--burgundy-bright); padding: 0.7rem 1.4rem; font: inherit; cursor: pointer; transition: background .2s; }
+.copy-btn:hover { background: var(--burgundy-bright); }
+.contact-details { margin-top: 2.5rem; }
+/* ---------- 18. Gallery and lightbox ---------- */
+.gallery { max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem 5rem; columns: 3 16rem; column-gap: 1rem; }
+.gallery button {
+  display: block; width: 100%; margin: 0 0 1rem; padding: 0;
+  border: 1px solid var(--burgundy); background: none; cursor: zoom-in; break-inside: avoid;
+}
+.gallery button:hover { border-color: var(--burgundy-bright); }
+.gallery img { width: 100%; }
+.gallery .gallery-empty {
+  margin: 0 0 1rem; padding: 4rem 1rem; text-align: center; break-inside: avoid;
+  color: #d4c4c7; font-size: 0.9rem; border: 1px solid var(--burgundy);
+  background: linear-gradient(135deg, rgba(109, 15, 31, 0.6), rgba(0, 0, 0, 0.4));
+}
+
+.lightbox {
+  border: none; background: rgba(0, 0, 0, 0.95); color: var(--text);
+  width: 100%; max-width: 100vw; height: 100%; max-height: 100vh; padding: 2rem;
+}
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox img { max-width: 100%; max-height: 90vh; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 1rem; right: 1rem; background: var(--burgundy);
+  color: var(--text); border: 1px solid var(--burgundy-bright); padding: 0.6rem 1.2rem; font: inherit; cursor: pointer;
+}
+/* ---------- 19. Video thumbnails with play button ---------- */
+.video-thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0;
+  border: 1px solid var(--burgundy); background: #000; cursor: pointer;
+}
+.video-thumb:hover { border-color: var(--burgundy-bright); }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.video-thumb::after {
+  content: "\25B6"; position: absolute; top: 50%; left: 50%;
+  width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%;
+  background: rgba(109, 15, 31, 0.92); border: 1px solid var(--burgundy-bright);
+  color: var(--text); font-size: 1.4rem; line-height: 4rem; text-align: center; padding-left: 0.2rem;
+}
+.video-thumb:hover::after { background: var(--burgundy-bright); }
