@@ -260,3 +260,4 @@ a { color: inherit; text-decoration: none; }
   color: var(--text); font-size: 1.4rem; line-height: 4rem; text-align: center; padding-left: 0.2rem;
 }
 .video-thumb:hover::after { background: var(--burgundy-bright); }
+.direct-video { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--burgundy); }
